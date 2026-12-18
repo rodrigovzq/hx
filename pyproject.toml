@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hx"
+version = "0.1.0"
+description = "Historia clinica personal en archivos + indice semantico, para agentes (Hermes) y humanos"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+    "pymupdf>=1.24",
+]
+
+[project.optional-dependencies]
+semantic = ["fastembed>=0.5", "numpy>=1.26"]
+
+[project.scripts]
+hx = "hx.cli:main"
+
+[tool.setuptools]
+packages = ["hx"]
